@@ -2,7 +2,7 @@
 
 Requires: pip install fonttools brotli
 Usage: python scripts/build-font-assets.py /path/to/DejaVuSansMono.ttf
-The editable ASCII artwork remains in img/plague-v2.svg.
+The editable ASCII artwork remains in scripts/plague-v2.svg.
 """
 
 import argparse
@@ -24,7 +24,7 @@ glyphs = font.getGlyphSet()
 cmap = font.getBestCmap()
 units = font["head"].unitsPerEm
 ns = {"svg": "http://www.w3.org/2000/svg"}
-source = ET.parse(root / "img/plague-v2.svg").getroot()
+source = ET.parse(root / "scripts/plague-v2.svg").getroot()
 rows = source.findall("svg:text", ns)
 characters = sorted(set("".join("".join(row.itertext()) for row in rows)) - {" "})
 
@@ -64,7 +64,7 @@ for row in rows:
             parts.append('</g>')
     parts.append('</g>')
 parts.append('</svg>')
-(root / "img/plague-outlined.svg").write_text("\n".join(parts) + "\n")
+(root / "static/img/plague-outlined.svg").write_text("\n".join(parts) + "\n")
 
 options = subset.Options()
 options.flavor = "woff2"
@@ -72,5 +72,5 @@ subsetter = subset.Subsetter(options=options)
 subsetter.populate(unicodes=set(range(0x20, 0x250)) | set(range(0x2000, 0x2070)))
 subsetter.subset(font)
 font.flavor = "woff2"
-(root / "fonts").mkdir(exist_ok=True)
-font.save(root / "fonts/dejavu-sans-mono-latin.woff2")
+(root / "static/fonts").mkdir(exist_ok=True)
+font.save(root / "static/fonts/dejavu-sans-mono-latin.woff2")

@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+
+{% block title %}{{ page.title }}: {{ page.extra?.subtitle or page.description }} · {{ config.title }}{% endblock title %}
+{% block description %}{{ page.description }}{% endblock description %}
+{% block styles %}<link rel="stylesheet" href="{{ get_url(path='css/post.css', cachebust=true) }}">{% endblock styles %}
+{% block body_class %}post-page{% endblock body_class %}
+{% block nav %}<a href="{{ get_url(path='@/_index.md') }}#posts" aria-current="page">posts</a>{% endblock nav %}
+
+{% block content %}
+    <article class="post">
+      <a class="back" href="{{ get_url(path='@/_index.md') }}#posts">&laquo; cd ..</a>
+
+      <header class="post-head">
+        <p class="post-meta">
+          <time datetime="{{ page.date }}">{{ page.date | date(format="%Y-%m-%d") }}</time>
+          <span aria-hidden="true">·</span> {{ page.reading_time }} min read
+          {% if page.taxonomies?.tags %}<span aria-hidden="true">·</span>{% for tag in page.taxonomies.tags %} <span class="tag">{{ tag }}</span>{% endfor %}{% endif %}
+        </p>
+        <h1 class="post-title">{{ page.title }}</h1>
+        {% if page.extra?.subtitle %}<p class="post-sub">{{ page.extra.subtitle }}</p>{% endif %}
+      </header>
+
+      <div class="post-body">
+        {{ page.content | safe }}
+      </div>
+    </article>
+{% endblock content %}

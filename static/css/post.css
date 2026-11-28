@@ -1,0 +1,138 @@
+/* Post pages. Loaded after landing-v3.css, which provides fonts, backdrop and header. */
+.post-page {
+  --dim: #7a7d7d;
+  --line: #202020;
+  --panel: #0c0d0d;
+  --hot: #e06c6c;
+}
+
+.post {
+  position: relative;
+  z-index: 1;
+  width: min(100%, 760px);
+  margin: 0 auto;
+  padding: clamp(40px, 8svh, 88px) 24px 96px;
+}
+
+.back { display: inline-block; margin-bottom: 40px; color: var(--dim); border-bottom: 1px dotted transparent; }
+.back:hover { color: #f2f2f2; border-bottom-color: #565656; }
+
+.post-head { margin-bottom: 48px; padding-bottom: 32px; border-bottom: 1px solid var(--line); }
+.post-meta { margin: 0 0 18px; font-size: 13px; color: var(--dim); }
+.post-meta time { color: #b1b3b3; }
+.tag { display: inline-block; padding: 0 8px; border: 1px solid var(--line); font-size: 12px; }
+.post-title {
+  margin: 0 0 16px;
+  font-size: clamp(44px, 8vw, 84px);
+  line-height: 1;
+  letter-spacing: -.06em;
+}
+.post-title::after { content: "_"; margin-left: .04em; color: var(--dim); animation: blink 1.1s step-end infinite; }
+@keyframes blink { 50% { opacity: 0; } }
+.post-sub { margin: 0; font-size: clamp(15px, 1.6vw, 18px); line-height: 1.6; color: #d4d6d6; }
+
+.post-body { counter-reset: section; }
+.post-body > * { margin-top: 0; }
+.post-body > * + * { margin-top: 20px; }
+.post-body p, .post-body ul, .post-body pre, .post-body blockquote { margin-bottom: 0; }
+.post-body h2 + * { margin-top: 14px; }
+.post-body strong { color: #f2f2f2; font-weight: 500; }
+.post-body em { font-style: normal; color: #f2f2f2; border-bottom: 1px dotted #565656; }
+.post-body > p:first-child { font-size: 16px; color: #c8caca; }
+
+.post-body h2 {
+  display: flex;
+  align-items: baseline;
+  gap: 14px;
+  margin: 56px 0 0;
+  font-size: 20px;
+  font-weight: 500;
+  letter-spacing: -.02em;
+  color: #f2f2f2;
+}
+.post-body h2::before {
+  counter-increment: section;
+  content: "#" counter(section, decimal-leading-zero);
+  font-size: 12px;
+  letter-spacing: .1em;
+  color: var(--dim);
+}
+
+code { font-family: inherit; }
+p code, li code { padding: 1px 6px; background: #151616; color: #e4e6e6; font-size: .92em; }
+
+.vuln-list { list-style: none; padding: 0; border: 1px solid var(--line); background: var(--panel); }
+.vuln-list li { display: flex; justify-content: space-between; gap: 16px; padding: 10px 16px; }
+.vuln-list li + li { border-top: 1px dashed var(--line); }
+.vuln-list code { padding: 0; background: none; color: #f2f2f2; }
+.vuln { color: var(--hot); font-size: 13px; white-space: nowrap; }
+.vuln::before { content: "[!] "; }
+
+/* Code blocks rendered by Zola (giallo). Colours come from highlight/rxxdy.json. */
+pre.giallo { margin-inline: 0; padding: 0 0 16px; overflow-x: auto; border: 1px solid var(--line); font-size: 13px; line-height: 1.7; }
+pre.giallo::before { content: ""; display: block; margin-bottom: 16px; }
+pre.giallo[data-name]::before {
+  content: "~/" attr(data-name);
+  position: sticky;
+  left: 0;
+  padding: 6px 16px;
+  border-bottom: 1px solid var(--line);
+  font-size: 12px;
+  line-height: 1.65;
+  color: var(--dim);
+}
+pre.giallo code { display: block; width: max-content; min-width: 100%; }
+.giallo-l { display: inline-block; width: 100%; min-height: 1lh; padding: 0 16px; vertical-align: top; }
+.giallo-ln { display: inline-block; min-width: 3ch; margin-right: 2ch; text-align: right; color: #4a4c4c; user-select: none; }
+.giallo-l[style*="background"] { box-shadow: inset 2px 0 var(--hot); }
+pre.giallo[data-lang="shellscript"] .giallo-l::before { content: "$ "; color: var(--dim); user-select: none; }
+
+.table-wrap { overflow-x: auto; border: 1px solid var(--line); }
+table { width: 100%; border-collapse: collapse; font-size: 13px; }
+th, td { padding: 10px 16px; text-align: left; vertical-align: top; }
+th { font-weight: 400; color: var(--dim); border-bottom: 1px solid var(--line); background: var(--panel); }
+td:first-child { color: #f2f2f2; white-space: nowrap; }
+td:nth-child(2) { white-space: nowrap; }
+tbody tr + tr td { border-top: 1px dashed var(--line); }
+tbody tr:hover td { background: #ffffff06; }
+
+.post-body ul:not(.vuln-list) { padding: 0; list-style: none; }
+.post-body ul:not(.vuln-list) li { position: relative; padding-left: 22px; }
+.post-body ul:not(.vuln-list) li + li { margin-top: 12px; }
+.post-body ul:not(.vuln-list) li::before { content: ">"; position: absolute; left: 0; color: var(--dim); }
+
+/* GitHub-style alerts: > [!WARNING] in Markdown. */
+.post-body blockquote { margin-inline: 0; padding: 16px 20px; border: 1px solid var(--line); border-left: 2px solid #565656; }
+.post-body blockquote p { margin: 0; }
+.post-body blockquote::before { display: block; margin-bottom: 4px; font-size: 12px; letter-spacing: .08em; color: var(--dim); }
+.markdown-alert-note::before { content: "// note"; }
+.markdown-alert-tip::before { content: "// tip"; }
+.markdown-alert-important::before { content: "// important"; }
+.post-body .markdown-alert-warning, .post-body .markdown-alert-caution { margin-top: 48px; border-color: #e06c6c40; border-left-color: var(--hot); background: #e06c6c0d; }
+.post-body .markdown-alert-warning::before { content: "// heads-up"; color: var(--hot); }
+.post-body .markdown-alert-caution::before { content: "// caution"; color: var(--hot); }
+
+.repo-card {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-top: 32px;
+  padding: 18px 20px;
+  border: 1px solid #2c2d2d;
+  transition: background .15s, color .15s;
+}
+.repo-card svg { width: 26px; height: 26px; flex: none; fill: currentColor; }
+.repo-text { display: flex; flex-direction: column; min-width: 0; }
+.repo-name { font-size: 16px; }
+.repo-langs { font-size: 12px; color: var(--dim); }
+.repo-go { margin-left: auto; font-size: 20px; transition: transform .15s; }
+.repo-card:hover { background: #f2f2f2; color: #000; }
+.repo-card:hover .repo-langs { color: #444; }
+.repo-card:hover .repo-go { transform: translateX(4px); }
+
+@media (max-width: 600px) {
+  .post { padding-top: 32px; }
+  .back { margin-bottom: 28px; }
+  .vuln-list li { flex-direction: column; gap: 2px; }
+  .post-body h2 { margin-top: 44px; }
+}

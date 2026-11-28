@@ -1,0 +1,25 @@
+base_url = "https://1roody.github.io/iamroodyblog"
+title = "rxxdy"
+description = "The personal homepage of rxxdy. Connect on GitHub and LinkedIn."
+default_language = "en"
+author = "rxxdy"
+
+generate_feeds = true
+feed_filenames = ["atom.xml"]
+
+taxonomies = [
+  { name = "tags", render = false },
+]
+
+[markdown]
+github_alerts = true
+
+[markdown.highlighting]
+error_on_missing_language = true
+theme = "rxxdy"
+extra_themes = ["highlight/rxxdy.json"]
+data_attr_position = "pre"
+
+[extra]
+github = "https://github.com/1roody"
+linkedin = "https://www.linkedin.com/in/rodrigojoao1/"

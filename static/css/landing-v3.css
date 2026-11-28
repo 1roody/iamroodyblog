@@ -22,7 +22,6 @@ body {
   font-size: 15px;
   line-height: 1.65;
 }
-[hidden] { display: none !important; }
 ::selection { background: #f2f2f2; color: #000; }
 :focus-visible { outline: 1px dashed #f2f2f2; outline-offset: 3px; }
 a { color: #f2f2f2; text-decoration: none; }
@@ -151,6 +150,20 @@ h1 { font-size: clamp(48px, 7.6vw, 112px); line-height: 1.08; letter-spacing: -.
 .type-line:last-child .type-char:last-child::after { animation: typing-caret 600ms step-end calc(251ms + var(--last-step) * 110ms) 3; }
 @keyframes type-character { from { visibility: hidden; } to { visibility: visible; } }
 @keyframes typing-caret { 0%, 65% { opacity: 1; } 66%, 100% { opacity: 0; } }
+.posts { position: relative; z-index: 1; width: min(100%, 900px); }
+.section-title { margin: 0 0 10px; font-size: 12px; font-weight: 400; letter-spacing: .12em; text-transform: uppercase; color: #7a7d7d; }
+.post-list { list-style: none; margin: 0; padding: 0; border-top: 1px solid #2a2b2b; }
+.post-list li { border-bottom: 1px solid #1c1d1d; }
+.post-list a { display: grid; grid-template-columns: 11ch minmax(0, 1fr) auto; align-items: baseline; gap: 4px 24px; padding: 14px 10px; transition: background .15s, color .15s; }
+.post-list time { font-size: 13px; color: #7a7d7d; }
+.post-name { font-size: 16px; }
+.post-desc { margin-left: 12px; font-size: 13px; color: #8d9090; }
+.post-tags { font-size: 12px; color: #7a7d7d; white-space: nowrap; }
+.post-list a:hover { background: #f2f2f2; color: #000; }
+.post-list a:hover time, .post-list a:hover .post-desc, .post-list a:hover .post-tags { color: #444; }
+.site-nav { display: flex; gap: 24px; font-size: 14px; }
+.site-nav a { color: #b1b3b3; border-bottom: 1px dotted transparent; }
+.site-nav a:hover, .site-nav a[aria-current] { color: #f2f2f2; border-bottom-color: #565656; }
 @media (max-width: 600px) {
   :root { --page-gutter: 24px; --header-height: 69px; }
   body { font-size: 14px; }
@@ -160,6 +173,8 @@ h1 { font-size: clamp(48px, 7.6vw, 112px); line-height: 1.08; letter-spacing: -.
   h1 { font-size: clamp(36px, 10vw, 60px); }
   .hero::after { background: linear-gradient(90deg, #080909bd, #08090933), linear-gradient(0deg, #080909, transparent 40%); }
   .plague-svg { object-position: center; }
+  .post-list a { grid-template-columns: minmax(0, 1fr); padding-inline: 4px; }
+  .post-desc { display: block; margin: 2px 0 0; }
 }
 @media (max-width: 360px) { :root { --page-gutter: 20px; } }
 @media (prefers-reduced-motion: reduce) {

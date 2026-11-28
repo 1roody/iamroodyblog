@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="{{ lang }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}{{ config.title }}{% endblock title %}</title>
+  <meta name="description" content="{% block description %}{{ config.description }}{% endblock description %}">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#050505">
+  <link rel="preload" href="{{ get_url(path='fonts/dejavu-sans-mono-latin.woff2') }}" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="{{ get_url(path='css/landing-v3.css', cachebust=true) }}">
+  {% block styles %}{% endblock styles %}
+  <link rel="alternate" type="application/atom+xml" title="{{ config.title }}" href="{{ get_url(path='atom.xml', trailing_slash=false) }}">
+</head>
+<body class="{% block body_class %}{% endblock body_class %}">
+  <a class="skip" href="#content">Skip to content</a>
+
+  {% block backdrop %}
+  <div class="bg" aria-hidden="true">
+    <div class="scan"></div>
+  </div>
+  {% endblock backdrop %}
+  <div class="crt" aria-hidden="true"></div>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="{% block brand_href %}{{ get_url(path='@/_index.md') }}{% endblock brand_href %}" aria-label="{{ config.title }} — Home">{{ config.title }}</a>
+      <nav class="site-nav" aria-label="Main">
+        {% block nav %}<a href="{{ get_url(path='@/_index.md') }}#posts">posts</a>{% endblock nav %}
+      </nav>
+    </div>
+  </header>
+
+  <main id="content" tabindex="-1">
+    {% block content %}{% endblock content %}
+  </main>
+</body>
+</html>
