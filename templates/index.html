@@ -4,10 +4,10 @@
 
 {% block backdrop %}
   <div class="bg" aria-hidden="true">
+    <canvas id="ascii-fog"></canvas>
     <div class="scan"></div>
-    <div class="fog"></div>
   </div>
-  <div class="fog front" aria-hidden="true"></div>
+  <script src="{{ get_url(path='js/ascii-fog.js', cachebust=true) }}" defer></script>
 {% endblock backdrop %}
 
 {% block brand_href %}#home{% endblock brand_href %}
@@ -17,6 +17,7 @@
   <section id="home" class="hero" aria-labelledby="hero-title">
     <div class="hero-art" aria-hidden="true">
       <img class="plague-svg" src="{{ get_url(path='img/plague-outlined.svg') }}" alt="" width="90" height="100">
+      <img class="plague-svg plague-eyes" src="{{ get_url(path='img/plague-eyes.svg') }}" alt="" width="90" height="100">
     </div>
     <div class="hero-grid" aria-hidden="true"></div>
     <div class="hero-txt">
